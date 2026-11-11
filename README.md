@@ -1,50 +1,41 @@
-# Antológico — Aplicación Híbrida Android
+# Antológico — APK (React Native + Expo)
 
-**Package ID:** `app.antologico.android`  
-**Versión:** 1.0  
-**Plataforma:** Android 7.0+ (API 24+)
+Aplicación móvil nativa para **usuarios finales** de la plataforma Antológico.  
+Permite descubrir talleres, reservar cupos y gestionar reservas.
 
-## Qué es
+## Stack
 
-Antológico es una plataforma SaaS para profesionales que publican talleres y usuarios que los descubren, reservan y pagan. Esta aplicación Android es la interfaz móvil para usuarios finales.
-
-La app es una **aplicación híbrida Android** que combina una capa nativa con una interfaz web de alto rendimiento, validada mediante el estándar Digital Asset Links de Google para integración segura con el dominio `www.antologico.app`.
-
-## Instalación del APK
-
-1. En tu dispositivo Android, activá **"Fuentes desconocidas"** en Ajustes → Seguridad.
-2. Descargá el archivo `Antológico.apk` desde la sección [Releases](../../releases) de este repositorio.
-3. Abrí el archivo descargado e instalá.
-
-> Requiere Android 7.0 o superior.
-
-## URLs de la plataforma
-
-| Superficie | URL |
+| Capa | Tecnología |
 |---|---|
-| App Mobile | Ver sección [Releases](../../releases) |
-| Panel Web (Profesionales) | https://www.antologico.app |
-| Super Admin | https://admin.antologico.app |
+| Framework | React Native + Expo SDK 58 |
+| Build | EAS Build (profile: `preview`) |
+| Auth | Firebase Auth (Google Sign-In) |
+| Backend | Firebase SQL Connect (Data Connect) + Cloud Functions |
+| Navegación | React Navigation 7 |
 
-## Estructura del repositorio
+## Instalación
 
-```
-antologico-apk/
-├── .well-known/
-│   └── assetlinks.json   # Digital Asset Links (verificación de dominio)
-├── docs/
-│   └── Readme.html        # Documentación técnica
-└── README.md
-```
+1. Descargar el archivo `.apk` desde la sección **Releases** de este repositorio.
+2. En el dispositivo Android, habilitar **Instalar desde fuentes desconocidas**.
+3. Abrir el `.apk` descargado e instalar.
 
-## Tecnología
+## Pantallas principales
 
-- **Arquitectura:** Aplicación híbrida Android (capa nativa + interfaz web)
-- **SDK:** Android Jetpack
-- **Interfaz:** React (Vite) + Tailwind CSS
-- **Backend:** Firebase (Auth, Firestore, Cloud Functions)
-- **Pagos:** Mercado Pago SDK
+- **Login** — Google Sign-In
+- **Inicio** — Explorar talleres publicados de todos los espacios
+- **Espacio** — Vista pública de un espacio con sus talleres y branding
+- **Booking** — Detalle del taller + reserva de cupo
+- **Mis Reservas** — Historial y estado de reservas del usuario
+- **Perfil** — Datos de cuenta y cierre de sesión
+- **QR Scanner** — Escaneo de códigos QR para acceso rápido a espacios
 
-## Repositorio web
+## Versión actual
 
-El código fuente de la web app está en: https://github.com/Franriv88/ANTOLOGICO
+- **v2.0** — React Native + Expo SDK 58
+- Build ID: `1b1793f9-8f6f-4fbf-ada1-15e2210f8e54`
+- Target: Android (API 35)
+
+## Repositorio principal
+
+El código fuente se encuentra en el monorepo principal:  
+`apps/mobile-usuario/` dentro del repo privado de Antológico.
